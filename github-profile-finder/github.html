@@ -1,0 +1,23 @@
+<input type="text" id="username" placeholder="GitHub Username">
+<button onclick="getUser()">Search</button>
+<div id="profile"></div>
+
+<script>
+async function getUser(){
+  let user = document.getElementById("username").value;
+  try {
+    let res = await fetch(`https://api.github.com/users/${user}`);
+    if(!res.ok) throw new Error("User not found");
+    let data = await res.json();
+
+    document.getElementById("profile").innerHTML = `
+      <img src="${data.avatar_url}" width="100"><br>
+      <b>${data.name || "No Name"}</b><br>
+      Bio: ${data.bio || "N/A"}<br>
+      Public Repos: ${data.public_repos}
+    `;
+  } catch(err) {
+    document.getElementById("profile").innerText = err.message;
+  }
+}
+</script>
